@@ -33,9 +33,23 @@ chrome_profiles/   # per-account browser data (gitignored - contains cookies)
 
 ```bash
 # use the tools venv python (bare `python` is a Store stub on this machine)
-D:/tools/Dev/Runtime/uvenvs/tools/Scripts/python.exe -m shop_scout open tb1
+D:/tools/Dev/Runtime/uvenvs/tools/Scripts/python.exe -m shop_scout add taobao tb1
+D:/tools/Dev/Runtime/uvenvs/tools/Scripts/python.exe -m shop_scout open tb1 --platform taobao
 D:/tools/Dev/Runtime/uvenvs/tools/Scripts/python.exe -m shop_scout list
+D:/tools/Dev/Runtime/uvenvs/tools/Scripts/python.exe -m shop_scout eval tb1 "document.title"
 ```
+
+## Working APIs (discovered 2026-12-06)
+
+`mtop.wallet.benefit.statistic v1.0` (ecode=1, needLogin) — wallet benefit
+summary. `data: {scene: "shoutao", targetList: "[\"redEnvelope\",\"coupon\"]",
+extraData: "{}"}` returns per-category totals: shopping red packets,
+flash-sale/ele red packets, alipay red packets, and coupon counts broken
+down by type (platform/store/product/shop coupons). Verified live: returns
+correct amounts matching the coupon page UI.
+
+Other endpoints seen on taobao home: `mtop.user.getusersimple` (login
+identity), `mtop.taobao.pc.growth.taocoin.queryusertaocoin` (tao coins).
 
 ## Security notes
 
