@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Chrome profiles (contain login cookies - NEVER commit)
+chrome_profiles/
+
+# Local config with account info
+config.json
+*.local.json
+
+# Logs and temp
+logs/
+tmp/
+*.log
+
+# IDE
+.idea/
+.vscode/
